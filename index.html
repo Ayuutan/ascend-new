@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solo Leveling Fitness</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- PWA manifest -->
+    <link rel="manifest" href="manifest.json" />
+
+    <!-- iOS PWA Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon" href="icon.png">
+
+    <!-- Register the service worker -->
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("service-worker.js")
+                  .catch(e => console.log("SW registration failed", e));
+            });
+        }
+    </script>
+</head>
+<body>
+
+    <div id="home-screen">
+        <h1 class="glow-title">SOLO LEVELING FITNESS</h1>
+
+        <button id="openMission" class="btn-glow">
+            VIEW TODAY'S MISSION
+        </button>
+
+        <div id="stats">
+            <p>Level: <span id="level">1</span></p>
+            <p>XP: <span id="xp">0</span> / <span id="xpNeeded">100</span></p>
+            <p>Streak: <span id="streak">0</span> days</p>
+        </div>
+    </div>
+
+    <div id="mission-popup" class="popup hidden">
+        <div class="popup-inner">
+            <h2>Daily Quest: Prepare To Become Stronger</h2>
+
+            <ul id="missionTasks">
+                <li>100 Push-Ups</li>
+                <li>100 Sit-Ups</li>
+                <li>100 Squats</li>
+                <li>Run 3 km</li>
+            </ul>
+
+            <button id="startMission" class="btn-glow">START MISSION</button>
+            <button id="closePopup" class="btn-outline">CLOSE</button>
+        </div>
+    </div>
+
+    <div id="penalty-screen" class="hidden">
+        <h1 class="penalty-title">⚠ PENALTY ZONE ⚠</h1>
+        <p class="penalty-text">You failed the Daily Quest.</p>
+        <p class="penalty-text">XP -20</p>
+        <button id="exitPenalty" class="btn-glow">RETURN</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
